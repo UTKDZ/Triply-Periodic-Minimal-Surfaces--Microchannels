@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36616703/README.md)
+[README.md](https://github.com/user-attachments/files/36617597/README.md)
 # Multi-Morphological Design of TPMS-Based Microchannels for Thermal Performance Optimization
 
 A from-scratch MATLAB finite element implementation of the main computational stages of the multi-morphological triply periodic minimal surface (TPMS) heat-sink design approach of Chi et al. (2024).
@@ -85,21 +85,36 @@ Fluid flow is not modeled. As in the paper, the heat sink is treated as a conduc
 ## Requirements
 
 - MATLAB (sparse linear algebra and image/contour tools)
-- Svanberg's MMA implementation (`mmasub`, `subsolv`), obtained separately from the original author
+- Svanberg's MMA implementation (`mmasub.m`, `subsolv.m`), obtained separately from the original author and placed in `src/`. These files are not redistributed here.
 
 ## Repository Structure
 
 ```
 .
 ├── README.md
-├── report/                 # PDF report
-├── tpms_calibration/       # Porosity vs. level constant
-├── homogenization/         # Hex8 periodic RVE solver
-├── topopt2d/               # Q4 model, SIMP, filter, MMA driver
-├── blending/               # Contour extraction, signed distance, beta-growth
-├── geometry3d/             # Marching cubes generation and mesh checks
-└── results/                # Figures and mesh outputs
+├── report/
+└── src/
+    ├── 01_tpms_porosity_calibration.m
+    ├── 02_tpms_voxel_check.m
+    ├── 03_homogenization_hex8_script.m
+    ├── 04_homogenization_convergence.m
+    ├── 05_thermal_2d_baseline.m
+    ├── 06_topology_optimization_2d.m
+    ├── 07_blending_signed_distance.m
+    ├── 08_generate_3d_structures.m
+    ├── 09_remove_floating_fragments.m
+    ├── 10_compare_structures.m
+    ├── periodic_TPMS.m
+    ├── extract_solid_mesh.m
+    ├── signed_volume.m
+    ├── solid_components.m
+    ├── mmasub.m        (not included, see Requirements)
+    └── subsolv.m       (not included, see Requirements)
 ```
+
+## How to Run
+
+Open MATLAB in the `src/` folder and run the numbered scripts in order. Scripts hand data to each other through `.mat` files written in the current folder (`topopt_result.mat`, `blend_stage1.mat`, `fields_all.mat`, `solid_*.mat`), so always run from `src/`. Scripts 01 to 05 are independent checks; the main pipeline is 06, 07, 08, 09, 10.
 
 ## Future Work
 
@@ -117,4 +132,5 @@ Fluid flow is not modeled. As in the paper, the heat sink is treated as a conduc
 5. O. Sigmund, *A 99 line topology optimization code written in MATLAB*, Struct. Multidisc. Optim. 21 (2) (2001) 120-127.
 6. K. Svanberg, *The method of moving asymptotes: a new method for structural optimization*, Int. J. Numer. Methods Eng. 24 (2) (1987) 359-373.
 7. B. S. Lazarov, O. Sigmund, *Filters in topology optimization based on Helmholtz-type differential equations*, Computational Materials Science 86 (6) (2011) 765-781.
+
 
