@@ -93,7 +93,7 @@ Fluid flow is not modeled. As in the paper, the heat sink is treated as a conduc
 .
 ├── README.md
 ├── report/
-├── STL/
+├── STL (Check Release)
 └── src/
     ├── 01_tpms_porosity_calibration.m
     ├── 02_tpms_voxel_check.m
